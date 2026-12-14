@@ -31,27 +31,17 @@ h1,h2,h3{font-family:"Cormorant Garamond",Garamond,serif;font-weight:600;letter-
 /* cloudy sky: soft blue at the top, drifting clouds at the sides, fading to paper */
 :root{--sky1:light-dark(#6fb8ea,#0c1d3d);--sky2:light-dark(#b9dcf4,#14305c);--cloud:light-dark(rgba(255,255,255,.98),rgba(255,255,255,.2))}
 body{position:relative}
-body::before,body::after{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+body::before{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 body::before{background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 50%,transparent 100%)}
-body::after{left:-300px;right:-300px;top:-60px;height:1360px;filter:blur(8px);background:
-  radial-gradient(800px 525px at 2% 120px,var(--cloud),transparent 62%),
-  radial-gradient(650px 425px at 14% 230px,var(--cloud),transparent 62%),
-  radial-gradient(875px 575px at -2% 420px,var(--cloud),transparent 62%),
-  radial-gradient(700px 450px at 10% 640px,var(--cloud),transparent 62%),
-  radial-gradient(525px 325px at 24% 90px,var(--cloud),transparent 62%),
-  radial-gradient(825px 525px at 98% 100px,var(--cloud),transparent 62%),
-  radial-gradient(675px 425px at 86% 240px,var(--cloud),transparent 62%),
-  radial-gradient(900px 587px at 102% 430px,var(--cloud),transparent 62%),
-  radial-gradient(700px 450px at 90% 660px,var(--cloud),transparent 62%),
-  radial-gradient(525px 325px at 74% 80px,var(--cloud),transparent 62%),
-  radial-gradient(650px 250px at 50% 20px,var(--cloud),transparent 62%),
-  radial-gradient(475px 275px at 38% 150px,var(--cloud),transparent 62%),
-  radial-gradient(475px 275px at 62% 170px,var(--cloud),transparent 62%),
-  radial-gradient(650px 300px at 30% 880px,var(--cloud),transparent 62%),
-  radial-gradient(650px 300px at 72% 900px,var(--cloud),transparent 62%);animation:drift 5s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-260px,0)}to{transform:translate(260px,0)}}
-@media(prefers-reduced-motion:reduce){body::after,body::before{animation:none}}
-.navbar{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(8px)}
+
+.sky{position:absolute;left:0;right:0;top:0;height:1300px;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.cloud{position:absolute;left:0;width:var(--w);height:calc(var(--w)*.3);background:#fff;border-radius:999px;opacity:var(--o,.95);filter:blur(1.2px);animation:float var(--t) linear infinite;animation-delay:var(--d);will-change:transform}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:46%;height:150%;left:16%;bottom:30%}
+.cloud::after{width:34%;height:115%;right:14%;bottom:36%}
+@keyframes float{from{transform:translateX(-60vw)}to{transform:translateX(105vw)}}
+@media(prefers-color-scheme:dark){.cloud{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none;transform:translateX(20vw)}}
 /* letterhead */
 .top{padding-bottom:8px}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 40px;border-bottom:1px solid var(--ink);padding-bottom:12px}
@@ -67,7 +57,7 @@ nav a{flex:none;text-decoration:none;color:var(--mute);padding:5px 14px;border:1
 nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 nav a:first-child{margin-left:auto}
 nav a:last-child{margin-right:auto}
-.navbar{border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px);background:var(--bg)}
+.navbar{padding-inline:max(5vw,16px);background:transparent;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media(min-width:900px){.navbar{position:sticky;top:0;z-index:5}}
 /* frontis */
 .front{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3.5vw,44px);align-items:center}
@@ -126,7 +116,7 @@ b{font-weight:600}
 .edu-notes p+p{border-left:1px solid var(--box)}
 .edu-notes .sc{margin-right:6px}
 .jig{display:inline-block;vertical-align:-3px;margin-left:4px;line-height:0;transform-origin:50% 60%;animation:jig 2.6s ease-in-out infinite}
-.jig .em{display:block;font-size:16px;line-height:1}
+.jig img{display:block;width:18px;height:18px}
 .plink{margin-left:6px;vertical-align:-2px}
 .plink+.plink{margin-left:2px}
 .jig:hover,.jig:focus-visible{animation:jig .5s ease-in-out infinite}
@@ -146,6 +136,7 @@ b{font-weight:600}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i class="cloud" style="--w:420px;top:40px;--t:38s;--d:-5s;--o:0.95"></i><i class="cloud" style="--w:300px;top:130px;--t:30s;--d:-18s;--o:0.9"></i><i class="cloud" style="--w:520px;top:230px;--t:46s;--d:-30s;--o:0.95"></i><i class="cloud" style="--w:260px;top:340px;--t:28s;--d:-9s;--o:0.85"></i><i class="cloud" style="--w:440px;top:450px;--t:40s;--d:-22s;--o:0.9"></i><i class="cloud" style="--w:340px;top:570px;--t:34s;--d:-3s;--o:0.85"></i><i class="cloud" style="--w:500px;top:700px;--t:44s;--d:-34s;--o:0.8"></i><i class="cloud" style="--w:280px;top:820px;--t:30s;--d:-14s;--o:0.75"></i><i class="cloud" style="--w:420px;top:950px;--t:42s;--d:-26s;--o:0.7"></i></div>
 <header class="band top" id="top">
   <div class="wrap">
     <div class="head">
@@ -293,28 +284,28 @@ b{font-weight:600}
     <h2>Projects</h2>
     <div class="boxes">
       <article class="entry">
-        <div class="eh"><h3>Speech Representation&nbsp;<span class="nw">Alignment<a class="jig plink" href="https://github.com/Udhay-Brahmi/Speech-Representation-Alignment" target="_blank" rel="noopener" aria-label="Speech Representation Alignment on GitHub" title="Speech Representation Alignment on GitHub"><span class="em" aria-hidden="true">&#128279;</span></a></span></h3><span class="when">CS 753, Feb 2024 – Apr 2024</span></div>
+        <div class="eh"><h3>Speech Representation&nbsp;<span class="nw">Alignment<a class="jig plink" href="https://github.com/Udhay-Brahmi/Speech-Representation-Alignment" target="_blank" rel="noopener" aria-label="Speech Representation Alignment on GitHub" title="Speech Representation Alignment on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 753, Feb 2024 – Apr 2024</span></div>
         <p class="sub">Prof. Preethi&nbsp;Jyothi</p>
         <ul>
           <li>Showed Wav2Vec&nbsp;2.0, HuBERT and <span style="white-space:nowrap">XLS-R</span> <b>learn distinct features</b> by comparing their layers on 2,703 LibriSpeech files, via <b>Centered Kernel Alignment&nbsp;(CKA)</b>.</li>
         </ul>
       </article>
       <article class="entry">
-        <div class="eh"><h3>Hindi Image&nbsp;<span class="nw">Captioning<a class="jig plink" href="https://github.com/Udhay-Brahmi/Direct-vs-Translation-Based-Hindi-Captioning" target="_blank" rel="noopener" aria-label="Hindi Image Captioning on GitHub" title="Hindi Image Captioning on GitHub"><span class="em" aria-hidden="true">&#128279;</span></a></span></h3><span class="when">CS 772, Feb 2024 – Apr 2024</span></div>
+        <div class="eh"><h3>Hindi Image&nbsp;<span class="nw">Captioning<a class="jig plink" href="https://github.com/Udhay-Brahmi/Direct-vs-Translation-Based-Hindi-Captioning" target="_blank" rel="noopener" aria-label="Hindi Image Captioning on GitHub" title="Hindi Image Captioning on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 772, Feb 2024 – Apr 2024</span></div>
         <p class="sub">Prof. Pushpak&nbsp;Bhattacharyya</p>
         <ul>
           <li>Found a <b>performance ceiling</b> (a 20x larger dataset gave negligible BLEU gain) by comparing direct and translation-based captioning, via <b>Inception v3 +&nbsp;LSTM</b>.</li>
         </ul>
       </article>
       <article class="entry">
-        <div class="eh"><h3>Emotion-based Music&nbsp;<span class="nw">Recommendation<a class="jig plink" href="https://github.com/Udhay-Brahmi/Emotion-based-music-recommendation-system" target="_blank" rel="noopener" aria-label="Emotion-based Music Recommendation on GitHub" title="Emotion-based Music Recommendation on GitHub"><span class="em" aria-hidden="true">&#128279;</span></a><a class="jig plink" href="https://www.youtube.com/watch?v=eSBsY4WwgGw" target="_blank" rel="noopener" aria-label="Emotion-based Music Recommendation demo video" title="Emotion-based Music Recommendation demo video"><span class="em" aria-hidden="true">&#128279;</span></a></span></h3><span class="when">CS 725, Sep 2023 – Nov 2023</span></div>
+        <div class="eh"><h3>Emotion-based Music&nbsp;<span class="nw">Recommendation<a class="jig plink" href="https://github.com/Udhay-Brahmi/Emotion-based-music-recommendation-system" target="_blank" rel="noopener" aria-label="Emotion-based Music Recommendation on GitHub" title="Emotion-based Music Recommendation on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a><a class="jig plink" href="https://www.youtube.com/watch?v=eSBsY4WwgGw" target="_blank" rel="noopener" aria-label="Emotion-based Music Recommendation demo video" title="Emotion-based Music Recommendation demo video"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 725, Sep 2023 – Nov 2023</span></div>
         <p class="sub">Prof. Sunita&nbsp;Sarawagi</p>
         <ul>
           <li>Earned <b>10,000+ YouTube views</b> for a <b>12 fps</b> recommender that builds playlists from facial emotion and text sentiment, via OpenCV + CNN and&nbsp;TextBlob.</li>
         </ul>
       </article>
       <article class="entry">
-        <div class="eh"><h3>Word Embedding&nbsp;<span class="nw">Analysis<a class="jig plink" href="https://github.com/Udhay-Brahmi/Word-Embedding-Analysis-on-BBC-Dataset" target="_blank" rel="noopener" aria-label="Word Embedding Analysis on GitHub" title="Word Embedding Analysis on GitHub"><span class="em" aria-hidden="true">&#128279;</span></a></span></h3><span class="when">CS 626, Sep 2023 – Sep 2023</span></div>
+        <div class="eh"><h3>Word Embedding&nbsp;<span class="nw">Analysis<a class="jig plink" href="https://github.com/Udhay-Brahmi/Word-Embedding-Analysis-on-BBC-Dataset" target="_blank" rel="noopener" aria-label="Word Embedding Analysis on GitHub" title="Word Embedding Analysis on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 626, Sep 2023 – Sep 2023</span></div>
         <p class="sub">Prof. Pushpak&nbsp;Bhattacharyya</p>
         <ul>
           <li>Identified <b>FastText</b> as the most promising embedding by evaluating it against Skip-gram, CBOW, LSA and GloVe on <b>2,225 BBC News records</b>, via cosine similarity and Euclidean&nbsp;distance.</li>
