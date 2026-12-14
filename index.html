@@ -27,11 +27,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:Verdana,Geneva,"DejaVu Sans",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
 /* cloudy sky: soft blue at the top, drifting clouds at the sides, fading to paper */
-:root{--sky1:light-dark(#6fb8ea,#0c1d3d);--sky2:light-dark(#b9dcf4,#14305c);--cloud:light-dark(rgba(255,255,255,.98),rgba(255,255,255,.2))}
+:root{--sky1:light-dark(#ffe79a,#0c1d3d);--sky2:light-dark(#fff3c4,#14305c);--cloud:light-dark(rgba(255,255,255,.98),rgba(255,255,255,.2))}
 body{position:relative}
 body::before,body::after{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 body::before{background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 50%,transparent 100%)}
-body::after{left:-300px;right:-300px;filter:blur(8px);background:
+body::after{left:-360px;right:-360px;filter:blur(8px);background:
   radial-gradient(800px 525px at 2% 120px,var(--cloud),transparent 62%),
   radial-gradient(650px 425px at 14% 230px,var(--cloud),transparent 62%),
   radial-gradient(875px 575px at -2% 420px,var(--cloud),transparent 62%),
@@ -46,8 +46,8 @@ body::after{left:-300px;right:-300px;filter:blur(8px);background:
   radial-gradient(475px 275px at 38% 150px,var(--cloud),transparent 62%),
   radial-gradient(475px 275px at 62% 170px,var(--cloud),transparent 62%),
   radial-gradient(650px 300px at 30% 880px,var(--cloud),transparent 62%),
-  radial-gradient(650px 300px at 72% 900px,var(--cloud),transparent 62%);animation:drift 6s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-260px,0)}to{transform:translate(260px,0)}}
+  radial-gradient(650px 300px at 72% 900px,var(--cloud),transparent 62%);animation:drift 3.5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-320px,0)}to{transform:translate(320px,0)}}
 @media(prefers-reduced-motion:reduce){body::after,body::before{animation:none}}
 .navbar{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(8px)}
 /* letterhead */
