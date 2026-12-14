@@ -27,26 +27,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:Verdana,Geneva,"DejaVu Sans",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
 /* cloudy sky: soft blue at the top, drifting clouds at the sides, fading to paper */
-:root{--sky1:light-dark(#ffe79a,#0c1d3d);--sky2:light-dark(#fff3c4,#14305c);--cloud:light-dark(rgba(255,255,255,.98),rgba(255,255,255,.2))}
+:root{--sky1:light-dark(#85c3ee,#0c1d3d);--sky2:light-dark(#cde7f8,#14305c);--cloud:light-dark(rgba(255,255,255,.98),rgba(255,255,255,.2))}
 body{position:relative}
 body::before,body::after{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 body::before{background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 50%,transparent 100%)}
 body::after{left:-360px;right:-360px;filter:blur(8px);background:
-  radial-gradient(800px 525px at 2% 120px,var(--cloud),transparent 62%),
-  radial-gradient(650px 425px at 14% 230px,var(--cloud),transparent 62%),
-  radial-gradient(875px 575px at -2% 420px,var(--cloud),transparent 62%),
-  radial-gradient(700px 450px at 10% 640px,var(--cloud),transparent 62%),
-  radial-gradient(525px 325px at 24% 90px,var(--cloud),transparent 62%),
-  radial-gradient(825px 525px at 98% 100px,var(--cloud),transparent 62%),
-  radial-gradient(675px 425px at 86% 240px,var(--cloud),transparent 62%),
-  radial-gradient(900px 587px at 102% 430px,var(--cloud),transparent 62%),
-  radial-gradient(700px 450px at 90% 660px,var(--cloud),transparent 62%),
-  radial-gradient(525px 325px at 74% 80px,var(--cloud),transparent 62%),
-  radial-gradient(650px 250px at 50% 20px,var(--cloud),transparent 62%),
-  radial-gradient(475px 275px at 38% 150px,var(--cloud),transparent 62%),
-  radial-gradient(475px 275px at 62% 170px,var(--cloud),transparent 62%),
-  radial-gradient(650px 300px at 30% 880px,var(--cloud),transparent 62%),
-  radial-gradient(650px 300px at 72% 900px,var(--cloud),transparent 62%);animation:drift 3.5s ease-in-out infinite alternate}
+  radial-gradient(960px 630px at 2% 120px,var(--cloud),transparent 62%),
+  radial-gradient(780px 510px at 14% 230px,var(--cloud),transparent 62%),
+  radial-gradient(1050px 690px at -2% 420px,var(--cloud),transparent 62%),
+  radial-gradient(840px 540px at 10% 640px,var(--cloud),transparent 62%),
+  radial-gradient(630px 390px at 24% 90px,var(--cloud),transparent 62%),
+  radial-gradient(990px 630px at 98% 100px,var(--cloud),transparent 62%),
+  radial-gradient(810px 510px at 86% 240px,var(--cloud),transparent 62%),
+  radial-gradient(1080px 704px at 102% 430px,var(--cloud),transparent 62%),
+  radial-gradient(840px 540px at 90% 660px,var(--cloud),transparent 62%),
+  radial-gradient(630px 390px at 74% 80px,var(--cloud),transparent 62%),
+  radial-gradient(780px 300px at 50% 20px,var(--cloud),transparent 62%),
+  radial-gradient(570px 330px at 38% 150px,var(--cloud),transparent 62%),
+  radial-gradient(570px 330px at 62% 170px,var(--cloud),transparent 62%),
+  radial-gradient(780px 360px at 30% 880px,var(--cloud),transparent 62%),
+  radial-gradient(780px 360px at 72% 900px,var(--cloud),transparent 62%);animation:drift 3.5s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(-320px,0)}to{transform:translate(320px,0)}}
 @media(prefers-reduced-motion:reduce){body::after,body::before{animation:none}}
 .navbar{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(8px)}
