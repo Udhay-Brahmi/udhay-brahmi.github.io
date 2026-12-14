@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Udhay Brahmi</title>
+<meta name="claude:search" content="A personal portfolio and CV page in a classic academic style: portrait, summary, education, experience, publication, research, projects, courses, positions and awards. Set in serif type on a soft cloudy sky-blue background, with a small pixel creature that walks along the bottom corner when you scroll. Also called a resume site or academic homepage.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE classic and quiet: a scholar's folio, fine rules, plenty of air
+   IDEA a well-set academic monograph with a frontispiece portrait, set compact like a printed CV
+   PICTURE a square portrait in a fine double frame beside the summary
+   COLOUR white paper, near-black ink, one terracotta accent for markers and links; night is ink paper
+   TYPE Cormorant Garamond for the name and headings, EB Garamond for text, small caps for dates
+   LAYOUT letterhead across the top, portrait left and summary right, then margin-headed chapters; phone stacks name, portrait, summary */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#16161a,#ecebe6);--mute:light-dark(#5c5c66,#a2a2ab);--rule:light-dark(#e3e1db,#2d2d33);--acc:light-dark(#c8613f,#e2896b);--box:light-dark(#cfcbc2,#3a3a42);--stripe:light-dark(#f1f0ed,#1c1c21)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Garamond,"Times New Roman",serif;overflow-x:clip;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.band{padding-block:clamp(16px,1.9vw,26px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+/* cloudy sky: soft blue at the top, drifting clouds at the sides, fading to paper */
+:root{--sky1:light-dark(#6fb8ea,#0c1d3d);--sky2:light-dark(#b9dcf4,#14305c);--cloud:light-dark(rgba(255,255,255,.98),rgba(255,255,255,.2))}
+body{position:relative}
+body::before,body::after{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+body::before{background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 50%,transparent 100%)}
+body::after{left:-230px;right:-230px;filter:blur(8px);background:
+  radial-gradient(800px 525px at 2% 120px,var(--cloud),transparent 62%),
+  radial-gradient(650px 425px at 14% 230px,var(--cloud),transparent 62%),
+  radial-gradient(875px 575px at -2% 420px,var(--cloud),transparent 62%),
+  radial-gradient(700px 450px at 10% 640px,var(--cloud),transparent 62%),
+  radial-gradient(525px 325px at 24% 90px,var(--cloud),transparent 62%),
+  radial-gradient(825px 525px at 98% 100px,var(--cloud),transparent 62%),
+  radial-gradient(675px 425px at 86% 240px,var(--cloud),transparent 62%),
+  radial-gradient(900px 587px at 102% 430px,var(--cloud),transparent 62%),
+  radial-gradient(700px 450px at 90% 660px,var(--cloud),transparent 62%),
+  radial-gradient(525px 325px at 74% 80px,var(--cloud),transparent 62%),
+  radial-gradient(650px 250px at 50% 20px,var(--cloud),transparent 62%),
+  radial-gradient(475px 275px at 38% 150px,var(--cloud),transparent 62%),
+  radial-gradient(475px 275px at 62% 170px,var(--cloud),transparent 62%),
+  radial-gradient(650px 300px at 30% 880px,var(--cloud),transparent 62%),
+  radial-gradient(650px 300px at 72% 900px,var(--cloud),transparent 62%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-200px,-10px)}to{transform:translate(200px,16px)}}
+@media(prefers-reduced-motion:reduce){body::after,body::before{animation:none}}
+.navbar{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(8px)}
+/* letterhead */
+.top{padding-bottom:8px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 40px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+h1{font-size:clamp(44px,6.2vw,72px);font-weight:500;letter-spacing:-.02em;line-height:.95}
+.role{margin:6px 0 0;font-size:20px}
+.role span{color:var(--mute);font-size:16px;display:block;line-height:1.4}
+.role i{font-style:normal;display:block}
+.contact{list-style:none;margin:0;padding:0;text-align:right;font-size:16px;line-height:1.55;padding-top:4px}
+.contact li{white-space:nowrap}
+.contact b{font-weight:400;color:var(--mute);margin-right:8px}
+nav{display:flex;gap:6px 8px;overflow-x:auto;padding:4px 0;font-size:17px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:5px 14px;border:1px solid transparent;border-radius:999px;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav a:first-child{margin-left:auto}
+nav a:last-child{margin-right:auto}
+.navbar{border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px);background:var(--bg)}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5}}
+/* frontis */
+.front{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3.5vw,44px);align-items:center}
+.photo{margin:0;padding:6px;border:1px solid var(--ink);max-width:240px;width:100%;justify-self:center}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--rule)}
+.summary{font-size:clamp(17px,1.4vw,19px);line-height:1.55;margin:0;text-align:justify;hyphens:manual}
+.sc{font-variant:all-small-caps;letter-spacing:.03em;color:var(--mute)}
+/* chapters */
+.sec{border-top:1px solid var(--rule)}
+.ch{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 36px}
+h2{font-size:clamp(26px,2.5vw,31px);font-weight:500;padding-top:2px}
+.entry{margin-bottom:16px}
+.entry:last-child{margin-bottom:0}
+.eh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px}
+h3{font-size:clamp(20px,1.7vw,22px);font-weight:600}
+.when{font-variant:all-small-caps;letter-spacing:.03em;color:var(--mute);font-size:16px;white-space:nowrap}
+.sub{margin:0;font-size:17px;color:var(--mute);line-height:1.35}
+.sub b{color:var(--ink);font-weight:500}
+ul{margin:4px 0 0;padding-left:1.1em}
+li{margin:2px 0;max-width:80ch;text-wrap:balance}
+p{text-wrap:pretty}
+.sub,.when,h3{text-wrap:balance}
+li::marker{color:var(--acc)}
+b{font-weight:600}
+.courses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 28px;list-style:none;padding:0;margin:0}
+.courses li{margin:0;border-top:1px solid var(--rule);padding-top:6px;line-height:1.35}
+.courses span b{font-weight:600;color:var(--ink)}
+.courses span{display:block;color:var(--mute);font-variant:all-small-caps;letter-spacing:.03em}
+.stripes{list-style:none;margin:0;padding:0;border:1px solid var(--box)}
+.stripes li{margin:0;max-width:none;padding:5px 14px;line-height:1.4;font-size:16.5px}
+.stripes li:nth-child(odd){background:var(--stripe)}
+/* boxed entries */
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.boxes.one,.boxes .wide{grid-column:1/-1}
+.boxes.one{grid-template-columns:minmax(0,1fr)}
+.boxes .entry{margin:0;border:1px solid var(--box);padding:12px 16px 12px}
+.boxes .eh{gap:0 16px}
+.boxes ul{margin-top:6px}
+.boxes .plain li{text-align:left}
+.boxes li{margin:3px 0;line-height:1.42;max-width:none;text-wrap:pretty;text-align:justify;hyphens:manual}
+@media(max-width:1100px){.courses{grid-template-columns:repeat(auto-fit,minmax(12em,1fr))}.boxes{grid-template-columns:minmax(0,1fr)}}
+/* education table */
+.tbl-wrap{min-width:0}
+.edu{width:100%;border-collapse:collapse;border:1px solid var(--box);font-size:16.5px;line-height:1.4}
+.edu th{font-variant:all-small-caps;letter-spacing:.04em;font-weight:500;color:var(--mute);text-align:left;padding:6px 12px;border-bottom:1px solid var(--box);background:var(--stripe)}
+.edu td{padding:8px 12px;vertical-align:top;border-top:1px solid var(--box);text-wrap:balance}
+.edu{table-layout:fixed}
+.edu th:nth-child(1){width:112px}
+.edu th:nth-child(4){width:80px}
+.edu td:nth-child(1),.edu td:nth-child(4){white-space:nowrap}
+.nw{white-space:nowrap}
+.edu tbody tr:first-child td{border-top:0}
+.edu th+th,.edu td+td{border-left:1px solid var(--box)}
+.edu-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--box);border-top:0;background:var(--stripe);font-size:16.5px;line-height:1.4}
+.edu-notes p{margin:0;padding:7px 12px}
+.edu-notes p+p{border-left:1px solid var(--box)}
+.edu-notes .sc{margin-right:6px}
+.jig{display:inline-block;vertical-align:-3px;margin-left:4px;line-height:0;transform-origin:50% 60%;animation:jig 2.6s ease-in-out infinite}
+.jig img{display:block;width:18px;height:18px}
+.plink{margin-left:6px;vertical-align:-2px}
+.plink+.plink{margin-left:2px}
+.jig:hover,.jig:focus-visible{animation:jig .5s ease-in-out infinite}
+@keyframes jig{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-16deg) scale(1.08)}66%{transform:rotate(14deg) scale(1.08)}72%{transform:rotate(-11deg)}78%{transform:rotate(9deg)}84%{transform:rotate(-5deg)}90%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.jig{animation:none}}
+@media(max-width:760px){.edu-notes{grid-template-columns:minmax(0,1fr)}.edu-notes p+p{border-left:0;border-top:1px solid var(--box)}.edu thead{display:none}.edu,.edu tbody,.edu tr,.edu td{display:block;width:100%}.edu td{border:0!important;padding:3px 12px}.edu td[data-l]{display:flex;gap:10px;white-space:normal}.edu td[data-l]::before{content:attr(data-l);flex:none;width:5.6em;font-variant:all-small-caps;letter-spacing:.04em;color:var(--mute)}.edu tr{padding:6px 0;border-top:1px solid var(--box)}.edu tbody tr:first-child{border-top:0}}
+/* two entries side by side for short sections */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px}
+.two .entry{margin:0}
+.totop{border-top:1px solid var(--ink);text-align:center}
+.topbtn{display:inline-block;border:1px solid var(--ink);border-radius:999px;transition:background .2s,color .2s;padding:8px 22px;text-decoration:none;font-size:17px;letter-spacing:.02em}
+.topbtn:hover{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.front{grid-template-columns:minmax(0,1fr)}.photo{margin:0 auto}.ch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}.two .entry{margin-bottom:16px}.two .entry:last-child{margin-bottom:0}}
+@media(max-width:600px){body{font-size:16px}.head{grid-template-columns:minmax(0,1fr)}.contact{order:-1;width:100%;text-align:right;font-size:15px;padding-top:0}.photo{max-width:220px;padding:5px}}
+</style>
+</head>
+<body>
+<header class="band top" id="top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Udhay Brahmi</h1>
+        <p class="role">Generative AI Engineer<span><i>Ex-AI Research Intern, BharatGen</i><i>Ex-Applied Scientist Intern,&nbsp;Amazon</i></span></p>
+      </div>
+      <ul class="contact">
+        <li><b>Email</b><a href="mailto:udhaybrahmi@gmail.com">udhaybrahmi@gmail.com</a></li>
+        <li><b>GitHub</b><a href="https://github.com/Udhay-Brahmi">github.com/Udhay-Brahmi</a></li>
+        <li><b>LinkedIn</b><a href="https://linkedin.com/in/udhay-brahmi-6330591b5">linkedin.com/in/udhay-brahmi-6330591b5</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<div class="navbar">
+  <nav class="wrap" aria-label="Sections">
+    <a href="#education">Education</a><a href="#experience">Experience</a><a href="#publication">Publication</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#courses">Courses</a><a href="#positions">Positions</a><a href="#awards">Awards</a>
+  </nav>
+</div>
+
+<section class="band">
+  <div class="wrap front">
+    <figure class="photo"><img src="portrait-square.jpg" alt="Udhay Brahmi in a white kurta and the IIT Bombay blue stole" width="800" height="800"></figure>
+    <div>
+      <p class="summary">Generative AI Engineer at <b>BharatGen</b>, advancing multilingual translation and summarization through reinforcement learning across all <b>22 scheduled Indian languages</b>. M.S. by Research in CSE from <b>IIT Bombay</b>, with first-author research at <b>ICDAR 2026</b> on multi-script table detection. Previously, I worked as an Applied Scientist Intern at <b>Amazon</b>, focusing on echo detection for Alexa’s speech detection pipeline, and as an AI Research Intern at BharatGen. Recipient of the <b>Vijay Vashee Computer Science Fellowship&nbsp;Award for Excellence in Research</b> from <b>IIT&nbsp;Bombay</b> for my Master’s thesis&nbsp;work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="education">
+  <div class="wrap ch">
+    <h2>Education</h2>
+    <div class="tbl-wrap">
+      <table class="edu">
+        <thead><tr><th>Years</th><th>Degree</th><th>Institute</th><th>CPI</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-l="Years">2023 – 2026</td>
+            <td data-l="Degree">M.S. by Research (CSE)</td>
+            <td data-l="Institute">Indian Institute of Technology Bombay</td>
+            <td data-l="CPI"><span><b>8.69</b>/10</span></td>
+          </tr>
+          <tr>
+            <td data-l="Years">2019 – 2023</td>
+            <td data-l="Degree">B.Tech (CSE)</td>
+            <td data-l="Institute">Guru Nanak Dev University, Amritsar</td>
+            <td data-l="CPI"><span><b>9.15</b>/10</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="experience">
+  <div class="wrap ch">
+    <h2>Experience</h2>
+    <div class="boxes">
+      <article class="entry">
+        <div class="eh"><h3>Generative AI&nbsp;Engineer</h3><span class="when">Jul 2026 – Present</span></div>
+        <p class="sub">BharatGen Technology Foundation,&nbsp;Mumbai</p>
+        <ul>
+          <li>Achieved top results on <b>IN22-Gen, IN22-Conv and Flores-IN</b> across all <b>22 scheduled Indian languages</b> by advancing in-house translation models through <b>GRPO reinforcement learning</b> with LLM-judge&nbsp;rewards.</li>
+          <li>Ranked first on <b>Indic summarization</b> benchmarks (CrossSum-IN, IndicNLG, XL-Sum) by improving in-house summarization models with <b>reinforcement learning on curated multilingual&nbsp;data</b>.</li>
+          <li>Engineered the RL training and evaluation datasets through filtering, <b>synthetic data generation</b> and iterative scoring with&nbsp;post-correction.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>Applied Scientist&nbsp;Intern</h3><span class="when">Jan 2026 – Jun 2026</span></div>
+        <p class="sub">Amazon,&nbsp;Bengaluru</p>
+        <ul>
+          <li>Improved <b>Alexa’s speech detection</b> by designing and training an <b>echo-detection head</b> on a curated dataset of <b>2.6M+ samples</b> simulating diverse acoustic environments, reaching <b>97% frame-level accuracy</b> and <b>98%+ recall</b> and reducing echo misclassified as&nbsp;user&nbsp;speech.</li>
+          <li>Extended the pipeline’s acoustic components to achieve <b>about 76% correct start-point detection</b> with a <b>miss rate under&nbsp;2%</b>.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>AI Research&nbsp;Intern</h3><span class="when">Jun 2024 – Jul 2024</span></div>
+        <p class="sub">BharatGen,&nbsp;Mumbai</p>
+        <ul>
+          <li>Advanced M.S. research on <b>multilingual document question answering</b> during a <b>1-month</b> industry internship by comparing <b>LLM architectures</b> and evaluation strategies to guide model selection and data curation, with hands-on implementation of <b>RAG</b>, federated learning and vision&nbsp;models.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>AI&nbsp;Researcher</h3><span class="when">Aug 2023 – Dec 2023</span></div>
+        <p class="sub">CFILT Lab, IIT&nbsp;Bombay</p>
+        <ul>
+          <li>Researched code-mix classification for <b>Hinglish</b> (mixed Hindi and English) by fine-tuning <b>Indic large language models</b> on real-world text, adapting multilingual models to informal, code-switched&nbsp;language.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="publication">
+  <div class="wrap ch">
+    <h2>Publication</h2>
+    <div class="boxes one">
+      <article class="entry">
+        <div class="eh"><h3>EMBLEM: Enhancing Multi-script Table Detection through&nbsp;Masking</h3><span class="when">ICDAR 2026, Vienna, Austria</span></div>
+        <p class="sub"><b>Udhay Brahmi</b> (first author), Dhruv Kudale, Ganesh&nbsp;Ramakrishnan</p>
+        <ul>
+          <li>Proposed <b>EMBLEM</b>, which masks <b>script and font details</b> so models pre-trained on English documents focus on script-agnostic layout, achieving an <b>absolute 20.8% F1-score gain</b> on multi-script table detection with no multi-script training&nbsp;data.</li>
+          <li>Curated and released <b>MANDALA</b>, with <b>2,323 table pages</b> across <b>18 languages</b> and <b>15 scripts</b> (data, code and models), and validated the approach on <b>3 architectures</b> and <b>5&nbsp;benchmarks</b>.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="research">
+  <div class="wrap ch">
+    <h2>Research</h2>
+    <div class="boxes">
+      <article class="entry wide">
+        <div class="eh"><h3>OCR-based RAG for Multilingual Document Visual Question&nbsp;Answering</h3><span class="when">M.S. Thesis, Jul 2024 – 2026</span></div>
+        <p class="sub">Guide: Prof. Ganesh&nbsp;Ramakrishnan</p>
+        <ul>
+          <li>Developed an <b>Indic-focused RAG pipeline</b> for multilingual document question answering across <b>13 Indian languages</b>, combining OCR with LLM answering as a transparent, modular alternative to black-box vision-language&nbsp;models.</li>
+          <li>Introduced <b>PatraOCR</b>, a structured input format, and <b>PatraRET</b>, a retrieval module, outperforming VLM-based approaches on DocVQA with ANLS gains of <b>+1.8%</b> (full-context) and <b>+19.9%</b>&nbsp;(partial-context).</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>AdversarialRAG: Robust Retrieval-Augmented&nbsp;Generation</h3><span class="when">Seminar, Jan 2024 – Apr 2024</span></div>
+        <p class="sub">Guide: Prof. Ganesh&nbsp;Ramakrishnan</p>
+        <ul>
+          <li>Proposed <b>Adversarial-SelfRAG</b>, combining SelfRAG retrieval with RobustRAG aggregation to keep RAG accurate under corrupted retrieval, reaching <b>52% peak accuracy</b> on Open NQ across 5 corruption&nbsp;levels.</li>
+          <li>Ran ablations over top-B, corruption size and threshold, improving accuracy by up to <b>3.4% absolute</b> on TriviaQA, PubHealth and&nbsp;ASQA.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>Multilingual Circular Datasets for Indic&nbsp;DocVQA</h3><span class="when">M.S. R&amp;D, Jan 2024 – Apr 2024</span></div>
+        <p class="sub">Guide: Prof. Ganesh&nbsp;Ramakrishnan</p>
+        <ul>
+          <li>Curated <b>8 multilingual datasets</b> of Indian government documents, supported by in-depth exploratory data&nbsp;analysis.</li>
+          <li>Built <b>40,229 QA pairs</b> (<b>37,592</b> full-context, <b>2,637</b> partial-context), where partial-context questions expose only fragments of the answer span for realistic evaluation of RAG-based&nbsp;DocVQA.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="projects">
+  <div class="wrap ch">
+    <h2>Projects</h2>
+    <div class="boxes">
+      <article class="entry">
+        <div class="eh"><h3>Speech Representation&nbsp;<span class="nw">Alignment<a class="jig plink" href="https://github.com/Udhay-Brahmi/Speech-Representation-Alignment" target="_blank" rel="noopener" aria-label="Speech Representation Alignment on GitHub" title="Speech Representation Alignment on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 753, Feb 2024 – Apr 2024</span></div>
+        <p class="sub">Prof. Preethi&nbsp;Jyothi</p>
+        <ul>
+          <li>Showed Wav2Vec&nbsp;2.0, HuBERT and <span style="white-space:nowrap">XLS-R</span> <b>learn distinct features</b> by comparing their layers on 2,703 LibriSpeech files, via <b>Centered Kernel Alignment&nbsp;(CKA)</b>.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>Hindi Image&nbsp;<span class="nw">Captioning<a class="jig plink" href="https://github.com/Udhay-Brahmi/Direct-vs-Translation-Based-Hindi-Captioning" target="_blank" rel="noopener" aria-label="Hindi Image Captioning on GitHub" title="Hindi Image Captioning on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 772, Feb 2024 – Apr 2024</span></div>
+        <p class="sub">Prof. Pushpak&nbsp;Bhattacharyya</p>
+        <ul>
+          <li>Found a <b>performance ceiling</b> (a 20x larger dataset gave negligible BLEU gain) by comparing direct and translation-based captioning, via <b>Inception v3 +&nbsp;LSTM</b>.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>Emotion-based Music&nbsp;<span class="nw">Recommendation<a class="jig plink" href="https://github.com/Udhay-Brahmi/Emotion-based-music-recommendation-system" target="_blank" rel="noopener" aria-label="Emotion-based Music Recommendation on GitHub" title="Emotion-based Music Recommendation on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a><a class="jig plink" href="https://www.youtube.com/watch?v=eSBsY4WwgGw" target="_blank" rel="noopener" aria-label="Emotion-based Music Recommendation demo video" title="Emotion-based Music Recommendation demo video"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 725, Sep 2023 – Nov 2023</span></div>
+        <p class="sub">Prof. Sunita&nbsp;Sarawagi</p>
+        <ul>
+          <li>Earned <b>10,000+ YouTube views</b> for a <b>12 fps</b> recommender that builds playlists from facial emotion and text sentiment, via OpenCV + CNN and&nbsp;TextBlob.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>Word Embedding&nbsp;<span class="nw">Analysis<a class="jig plink" href="https://github.com/Udhay-Brahmi/Word-Embedding-Analysis-on-BBC-Dataset" target="_blank" rel="noopener" aria-label="Word Embedding Analysis on GitHub" title="Word Embedding Analysis on GitHub"><img src="link-icon.png" alt="" width="18" height="18"></a></span></h3><span class="when">CS 626, Sep 2023 – Sep 2023</span></div>
+        <p class="sub">Prof. Pushpak&nbsp;Bhattacharyya</p>
+        <ul>
+          <li>Identified <b>FastText</b> as the most promising embedding by evaluating it against Skip-gram, CBOW, LSA and GloVe on <b>2,225 BBC News records</b>, via cosine similarity and Euclidean&nbsp;distance.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="courses">
+  <div class="wrap ch">
+    <h2>Key courses at IITB</h2>
+    <ul class="courses">
+      <li>Foundations of Machine Learning<span>FML, CS&nbsp;725 · <b>9/10</b></span></li>
+      <li>Deep Learning for NLP<span>DLNLP, CS&nbsp;772 · <b>9/10</b></span></li>
+      <li>Automatic Speech Recognition<span>ASR, CS&nbsp;753 · <b>8/10</b></span></li>
+      <li>Speech, NLP and the Web<span>SNLP, CS&nbsp;626 · <b>9/10</b></span></li>
+      <li>Algorithms and Complexity<span>AC, CS&nbsp;601 · <b>10/10</b></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sec" id="positions">
+  <div class="wrap ch">
+    <h2>Positions of responsibility</h2>
+    <div class="boxes">
+      <article class="entry">
+        <div class="eh"><h3>GPU Server&nbsp;Admin</h3><span class="when">Jul 2024 – 2026</span></div>
+        <p class="sub">IIT&nbsp;Bombay</p>
+        <ul>
+          <li>Maintained a shared multi-user server with <b>3 × A6000 GPUs</b> for <b>2&nbsp;years</b>, managing resource allocation, user access and uptime, and improved experiment reproducibility by integrating <b>Docker</b>.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="eh"><h3>Teaching&nbsp;Assistant</h3><span class="when">Autumn 2023 – Spring 2025</span></div>
+        <p class="sub">Prof. Ajit Rajwade, IIT&nbsp;Bombay</p>
+        <ul class="plain">
+          <li><b>Digital Image Processing</b> (CS 663): Autumn 2023,&nbsp;2024.</li>
+          <li><b>Advanced Image Processing</b> (CS 754): Spring 2024,&nbsp;2025.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="awards">
+  <div class="wrap ch">
+    <h2>Awards and achievements</h2>
+    <ul class="stripes">
+      <li><b>Vijay Vashee Computer Science Fellowship Award</b> for Excellence in Research, IIT Bombay,&nbsp;2026.</li>
+      <li>Presented M.S. thesis research at the <b>Research and Innovation Symposium in Computing</b>,&nbsp;2025.</li>
+      <li>Presented M.S. thesis research at the <b>BharatGen Summit</b>,&nbsp;2025.</li>
+      <li>Secured <b>All India Rank 405</b> among 75,679 candidates (top 0.54%) in GATE CSE&nbsp;2023.</li>
+      <li>Scored <b>10/10</b> in Algorithms and&nbsp;Complexity.</li>
+      <li>Attained <b>CodeChef 5-star</b> status with a peak rating of&nbsp;2058.</li>
+      <li>Created <b>50+ videos</b> for the CodeChef YouTube channel, with over 10,000&nbsp;views.</li>
+      <li>Grew an own YouTube channel to <b>2,500+&nbsp;subscribers</b>.</li>
+      <li>Built a professional LinkedIn following of <b>13,000+</b>&nbsp;members.</li>
+      <li>Mentored <b>30+&nbsp;students</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band totop">
+  <a href="#top" class="topbtn">Back to top <span aria-hidden="true">&#8593;</span></a>
+</footer>
+
+</body>
+</html>
